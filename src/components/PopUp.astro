@@ -1,0 +1,51 @@
+---
+/**
+ * PopUp.astro — "The Jeep Is Roaming" street pop-up section.
+ * Next-stop announcement + first community pop-up proof.
+ */
+
+const instagramUrl = "https://www.instagram.com/roamsocial.in?xtok=MWVudHZwZGZvaGlmMA==";
+---
+
+<section id="popup" class="relative overflow-hidden border-t border-white/5 bg-ink py-24 md:py-32">
+  <!-- Ambient warm glow — ties the gold accents to the street pop-up mood -->
+  <div
+    class="pointer-events-none absolute inset-0 opacity-20"
+    aria-hidden="true"
+    style="background: radial-gradient(40rem 22rem at 50% 0%, rgba(107, 122, 90, 0.14) 0%, transparent 70%);"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+    <!-- Headline -->
+    <div class="reveal text-center">
+      <p class="kicker mb-5 text-[10px] font-medium text-gold-text md:text-xs">The Jeep Is Roaming</p>
+      <h2 class="camp-head font-display text-4xl font-medium text-white sm:text-5xl md:text-6xl">
+        Catch the <span class="gold-text italic">next street pop-up</span>
+      </h2>
+      <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-white/80 md:text-base" style="--d:.2s">
+        Pop-up locations and dates change. Follow us on Instagram for the next stop, current menu, and limited festival specials.
+      </p>
+
+      <!-- CTAs -->
+      <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-4" style="--d:.25s">
+        <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="btn-gold">
+          See the Next Stop on Instagram <i class="fa-brands fa-instagram text-base" aria-hidden="true"></i>
+        </a>
+        <a href="#contact" class="btn-ghost">Invite Roam to Your Community</a>
+      </div>
+    </div>
+
+    <!-- Community proof -->
+    <div
+      class="reveal mt-16 flex flex-col items-center gap-6 rounded-3xl border border-gold/20 bg-white/[0.02] p-8 text-center md:mt-20 md:p-12"
+      style="--d:.3s"
+    >
+      <p class="kicker text-[10px] font-medium text-gold-text md:text-xs">Proven in Bengaluru</p>
+      <p class="font-display text-5xl font-medium text-white md:text-6xl">4.5 / 5</p>
+      <p class="max-w-xl text-sm leading-relaxed text-white/80 md:text-base">
+        Guest feedback from our first community pop-up. We use every event to keep improving flavor balance, presentation, and service.
+      </p>
+    </div>
+  </div>
+</section>

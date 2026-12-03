@@ -1,0 +1,207 @@
+---
+/**
+ * RoamExperience.astro — The Roam Experience: booking journey, founder story, FAQs.
+ * Journey: 01 / TELL US -> 02 / PLAN TOGETHER -> 03 / MAKE IT A ROAM.
+ * From the first message to the first pour.
+ * CTA scrolls to the Cloudflare-powered contact form (#contact).
+ */
+
+const whatsappHref =
+  "https://wa.me/918217733823?text=" +
+  encodeURIComponent("Hi ROAM SOCIAL, I'd like to book the Roam Experience for an event.");
+
+const steps = [
+  {
+    number: "01",
+    label: "Tell Us",
+    title: "Share your event details",
+    copy: "Date, guest count, location, and the kind of gathering you\u2019re hosting.",
+  },
+  {
+    number: "02",
+    label: "Plan Together",
+    title: "Choose the right setup",
+    copy: "We\u2019ll discuss Jeep access or the portable bar, menu, timings, and venue needs.",
+  },
+  {
+    number: "03",
+    label: "Make It a Roam",
+    title: "Confirm and enjoy",
+    copy: "Once the scope and quote are agreed, we\u2019ll confirm the booking details with you.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Can the Jeep come indoors?",
+    a: "For indoor venues, Roam Social can discuss the portable counter setup. Jeep access and venue fit are confirmed before booking.",
+  },
+  {
+    q: "Can the menu be customized?",
+    a: "Yes. Menus can be discussed around your event, guest profile, and the current seasonal lineup.",
+  },
+  {
+    q: "How do I confirm a date?",
+    a: "Send an enquiry with your date and event details. The team will check availability and share the next steps.",
+  },
+  {
+    q: "Do you serve alcoholic drinks?",
+    a: "Non-alcoholic drinks are the core offering. Any alcoholic service requires the relevant client or venue permissions and must be agreed in advance.",
+  },
+];
+
+const founderMeta = ["Bengaluru", "Dubai", "Maldives", "WSET Level 2"];
+---
+
+<section id="roam-experience" class="relative overflow-hidden border-t border-white/5 bg-[#0a0a0c] py-20 md:py-32">
+  <!-- Ambient warm glow — ties the gold accents to the booking mood -->
+  <div
+    class="pointer-events-none absolute inset-0 opacity-20"
+    aria-hidden="true"
+    style="background: radial-gradient(45rem 25rem at 50% 0%, rgba(107, 122, 90, 0.15), transparent 70%);"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
+    <!-- Intro -->
+    <div class="mb-12 max-w-3xl md:mb-16">
+      <p class="reveal kicker mb-4 text-[10px] font-medium text-gold-text md:mb-5 md:text-xs">The Roam Experience</p>
+      <h2 class="reveal camp-head text-4xl font-medium text-white sm:text-5xl md:text-6xl" style="--d:.1s">
+        From your first message<br class="hidden sm:block" /> <span class="gold-text">to the first pour.</span>
+      </h2>
+      <p class="reveal mt-6 max-w-lg text-sm leading-relaxed text-white/80 md:mt-7" style="--d:.2s">
+        Tell us what you&rsquo;re planning. We&rsquo;ll help choose the right setup and shape a drinks experience around your event.
+      </p>
+    </div>
+
+    <!-- Journey steps -->
+    <ol class="reveal grid gap-4 md:grid-cols-3 md:gap-5">
+      {
+        steps.map((step, i) => (
+          <li
+            class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all duration-500 hover:border-gold/40 md:rounded-3xl md:p-8"
+            style={`--d:${(0.05 + i * 0.1).toFixed(2)}s`}
+          >
+            <span
+              class="pointer-events-none absolute -right-2 -top-4 select-none font-display text-[5rem] italic leading-none text-white/[0.045] md:-top-5 md:text-[6rem]"
+              aria-hidden="true"
+            >
+              {step.number}
+            </span>
+            <p class="relative text-[10px] font-medium uppercase tracking-[.28em] text-gold-text md:text-[10px]">
+              {step.number} / {step.label}
+            </p>
+            <h3 class="camp-head relative mt-4 text-xl font-medium text-white md:mt-5 md:text-3xl">
+              {step.title}
+            </h3>
+            <p class="relative mt-2.5 text-sm leading-relaxed text-white/80 md:mt-4">
+              {step.copy}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- Meet the Founder -->
+    <div class="reveal mt-16 md:mt-24">
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+        <!-- Founder copy -->
+        <div class="max-w-2xl">
+          <p class="kicker mb-4 text-[10px] font-medium text-gold-text md:mb-5 md:text-xs">Meet the Founder</p>
+          <h2 class="camp-head text-4xl font-medium text-white sm:text-5xl md:text-6xl" style="--d:.1s">
+            Hospitality experience,<br class="hidden sm:block" /> <span class="gold-text">brought out into the open.</span>
+          </h2>
+          <p class="reveal mt-6 text-sm leading-relaxed text-white/80 md:mt-7 md:text-base" style="--d:.2s">
+            Roam Social was founded by Jeevan David, whose hospitality and bar-operations experience spans Bengaluru, Dubai, and the Maldives. With WSET Level 2 training, he brings a bartender&rsquo;s attention to flavor, consistency, and thoughtful service to a mobile format.
+          </p>
+        </div>
+
+        <!-- Founder quote panel -->
+        <div
+          class="reveal relative overflow-hidden rounded-3xl border border-gold/20 bg-gradient-to-br from-[#151412] to-coal p-6 sm:p-8 lg:min-h-[420px]"
+          style="--d:.2s"
+        >
+          <!-- Ambient glow behind the mark -->
+          <div class="pointer-events-none absolute inset-0 opacity-20" aria-hidden="true" style="background: radial-gradient(30rem 22rem at 50% 35%, rgba(107,122,90,.18), transparent 70%);"></div>
+
+          <div class="relative flex items-start justify-between gap-4">
+            <span class="font-display text-6xl leading-[0.65] text-gold-text/70 select-none" aria-hidden="true">&ldquo;</span>
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-gold/30 bg-gold/[0.08] font-display text-xs tracking-[.08em] text-champagne">
+              JD
+            </span>
+          </div>
+
+          <blockquote class="relative mt-5 font-display text-lg italic leading-snug text-champagne sm:text-xl lg:mt-8 lg:text-2xl">
+            Every Roam event is built around the same idea: crafted drinks and genuine hospitality should be able to meet people wherever they gather.
+          </blockquote>
+
+          <div class="relative mt-7 border-t border-white/10 pt-5 lg:mt-9">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <p class="text-[10px] uppercase tracking-[.3em] text-gold-text">Jeevan David</p>
+              <span class="h-1 w-1 rounded-full bg-gold/60" aria-hidden="true"></span>
+              <p class="font-display text-base italic text-champagne">Founder, Roam Social</p>
+            </div>
+
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {
+                founderMeta.map((item) => (
+                  <li class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[10px] uppercase tracking-[.16em] text-white/60">
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A Few Helpful Details -->
+    <div class="reveal mt-16 md:mt-24">
+      <div class="max-w-3xl">
+        <p class="kicker mb-4 text-[10px] font-medium text-gold-text md:mb-5 md:text-xs">A Few Helpful Details</p>
+
+        <div class="mt-6 space-y-3 md:mt-8 md:space-y-4">
+          {
+            faqs.map((faq) => (
+              <details class="faq group rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4 transition-all duration-500 hover:border-gold/40 md:px-6 md:py-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-medium text-white md:text-[15px]">
+                  <span class="pr-1">{faq.q}</span>
+                  <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-gold/25 bg-gold/[0.08] transition-colors duration-500 group-hover:border-gold/50 group-open:border-gold/60 group-open:bg-gold/[0.14]">
+                    <i class="fa-solid fa-chevron-down text-[10px] text-gold-text transition-transform duration-500 group-open:rotate-180" aria-hidden="true"></i>
+                  </span>
+                </summary>
+                <p class="mt-3.5 pr-1 text-sm leading-relaxed text-white/80">
+                  {faq.a}
+                </p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="reveal mt-14 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center md:mt-20" style="--d:.3s">
+      <a href="#contact" class="btn-gold w-full sm:w-auto">
+        Book the ROAM Experience
+        <i class="fa-solid fa-arrow-down-long text-[11px]" aria-hidden="true"></i>
+      </a>
+      <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-ghost w-full sm:w-auto">
+        <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Quick WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .faq:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+  }
+</style>

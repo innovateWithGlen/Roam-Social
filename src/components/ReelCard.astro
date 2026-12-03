@@ -24,7 +24,7 @@ const instagramUrl = "https://www.instagram.com/roamsocial.in?xtok=MWVudHZwZGZva
 ---
 
 <article
-  class="reel-card reveal group relative aspect-[9/16] w-[78vw] max-w-[320px] shrink-0 cursor-pointer select-none overflow-hidden rounded-2xl border border-white/10 bg-black md:w-full"
+  class="reel-card reveal group relative aspect-[9/16] w-[58vw] max-w-[240px] shrink-0 cursor-pointer select-none overflow-hidden rounded-2xl border border-white/10 bg-black md:w-full md:max-w-[320px]"
   data-reel-id={reel.id}
   style={`--d:${index * 0.08}s`}
 >
@@ -50,48 +50,48 @@ const instagramUrl = "https://www.instagram.com/roamsocial.in?xtok=MWVudHZwZGZva
   </div>
 
   <!-- Top chrome -->
-  <div class="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-4">
-    <span class="flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-[9px] uppercase tracking-[.24em] text-white/90 backdrop-blur-md">
-      <i class="fa-solid fa-clapperboard text-[10px] text-gold" aria-hidden="true"></i> Reel
+  <div class="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-3 md:p-4">
+    <span class="flex items-center gap-1 rounded-full border border-white/20 bg-black/60 px-2.5 py-1 text-[10px] uppercase tracking-[.2em] text-white/90 backdrop-blur-md md:gap-1.5 md:px-3 md:text-[10px] md:tracking-[.24em]">
+      <i class="fa-solid fa-clapperboard text-[10px] text-gold-text md:text-[10px]" aria-hidden="true"></i> Reel
     </span>
     <a
       href={instagramUrl}
       target="_blank"
       rel="noopener noreferrer"
       tabindex={clone ? "-1" : undefined}
-      class="reel-ig-link grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-black/60 text-white/70 backdrop-blur-md transition hover:border-gold hover:text-gold"
+      class="reel-ig-link grid h-7 w-7 place-items-center rounded-full border border-white/20 bg-black/60 text-white/80 backdrop-blur-md transition hover:border-gold hover:text-gold-text md:h-8 md:w-8"
       title="Open @roamsocial.in on Instagram"
     >
-      <i class="fa-brands fa-instagram text-xs" aria-hidden="true"></i>
+      <i class="fa-brands fa-instagram text-[11px] md:text-xs" aria-hidden="true"></i>
     </a>
   </div>
 
   <!-- Center play -->
   <div class="reel-play-center pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
     <span class="play-ring absolute inset-0 rounded-full border border-white/50" aria-hidden="true"></span>
-    <span class="relative grid h-16 w-16 place-items-center rounded-full border border-white/40 bg-black/55 text-white backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-gold group-hover:bg-gold/25">
-      <i class="fa-solid fa-play pl-1 text-lg group-hover:text-champagne" aria-hidden="true"></i>
+    <span class="relative grid h-12 w-12 place-items-center rounded-full border border-white/40 bg-black/55 text-white backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-gold group-hover:bg-gold/25 md:h-16 md:w-16">
+      <i class="fa-solid fa-play pl-1 text-base group-hover:text-champagne md:text-lg" aria-hidden="true"></i>
     </span>
   </div>
 
   <!-- Bottom chrome -->
-  <div class="absolute inset-x-0 bottom-0 z-20 flex items-end justify-between bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5">
+  <div class="absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-2 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3.5 md:p-5">
     <div>
-      <p class="font-display text-lg leading-tight text-white">{reel.title}</p>
-      <p class="mt-1 text-[10px] uppercase tracking-[.24em] text-gold/90">{reel.subtitle}</p>
+      <p class="font-display text-base leading-tight text-white md:text-lg">{reel.title}</p>
+      <p class="mt-0.5 text-[10px] uppercase tracking-[.2em] text-gold-text md:mt-1 md:text-[10px] md:tracking-[.24em]">{reel.subtitle}</p>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5 md:gap-2">
       <button
         type="button"
         tabindex={clone ? "-1" : undefined}
-        class="reel-mute-btn grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-black/60 text-white/80 backdrop-blur-md transition hover:border-gold hover:text-gold"
+        class="reel-mute-btn grid h-7 w-7 place-items-center rounded-full border border-white/20 bg-black/60 text-white/80 backdrop-blur-md transition hover:border-gold hover:text-gold-text md:h-8 md:w-8"
         title="Mute / Unmute"
         aria-label="Toggle sound"
       >
-        <i class="fa-solid fa-volume-high text-xs text-gold" aria-hidden="true"></i>
+        <i class="fa-solid fa-volume-high text-[10px] text-gold-text md:text-xs" aria-hidden="true"></i>
       </button>
-      <span class="flex items-center gap-1.5 text-[11px] text-white/70">
-        <i class="fa-solid fa-eye text-[10px] text-gold" aria-hidden="true"></i>
+      <span class="flex items-center gap-1 text-[10px] text-white/80 md:gap-1.5 md:text-[11px]">
+        <i class="fa-solid fa-eye text-[10px] text-gold-text md:text-[10px]" aria-hidden="true"></i>
         {reel.views}
       </span>
     </div>

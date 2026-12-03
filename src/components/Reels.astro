@@ -43,20 +43,24 @@ const reels = [
   <div class="mx-auto max-w-7xl px-5 lg:px-8">
     <!-- Header -->
     <div class="mb-14 text-center md:mb-16">
-      <p class="reveal kicker mb-5 text-[10px] font-medium text-gold md:text-xs">03 — Follow The Roam</p>
+      <p class="reveal kicker mb-5 text-[10px] font-medium text-gold-text md:text-xs">03 — Follow The Roam</p>
       <h2 class="reveal font-display text-4xl font-medium md:text-5xl" style="--d:.1s">
         Join the <span class="gold-text italic">Social</span> Roam
       </h2>
-      <p class="reveal mx-auto mt-6 max-w-lg text-sm leading-relaxed text-white/50" style="--d:.2s">
+      <p class="reveal mx-auto mt-6 max-w-lg text-sm leading-relaxed text-white/75" style="--d:.2s">
         Tap any reel to watch our bartenders in motion. Follow
-        <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-gold underline-offset-4 transition hover:underline">@roamsocial.in</a>
+        <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-gold-text underline-offset-4 transition hover:underline">@roamsocial.in</a>
         for live pop-ups, tasting nights, and private bookings across Bengaluru.
       </p>
     </div>
 
     <!-- Mobile: self-running rail — one reel centred, neighbours peeking -->
     <div class="md:hidden">
-      <div id="reelsMarquee" class="reels-marquee px-[11vw]">
+      <div
+        id="reelsMarquee"
+        class="reels-marquee"
+        style="padding-inline: max(1.25rem, calc(50vw - min(29vw, 7.5rem)));"
+      >
         <div class="reels-track flex gap-5">
           {reels.map((reel, i) => <ReelCard reel={reel} index={i} />)}
         </div>
@@ -111,7 +115,7 @@ const reels = [
           if (icon) {
             icon.className = video.muted
               ? "fa-solid fa-volume-xmark text-xs"
-              : "fa-solid fa-volume-high text-xs text-gold";
+              : "fa-solid fa-volume-high text-xs text-gold-text";
           }
           return;
         }

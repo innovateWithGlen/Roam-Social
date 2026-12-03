@@ -1,7 +1,7 @@
 ---
 /**
  * Footer.astro — booking CTA band + footer grid.
- * Primary CTA: Book the Mobile Bar -> #contact. Secondary: Quick WhatsApp.
+ * Primary CTA: Book the ROAM Experience -> #contact. Secondary: Quick WhatsApp.
  * Only support@roamsocial.in is published (no general-inquiries inbox).
  */
 
@@ -16,48 +16,48 @@ const instagramUrl = "https://www.instagram.com/roamsocial.in?xtok=MWVudHZwZGZva
 
 <footer class="border-t border-white/5 bg-[#080809]">
   <!-- Booking CTA band -->
-  <div class="border-b border-white/5 px-6 py-20 text-center md:py-24">
-    <p class="reveal kicker mb-6 text-[10px] font-medium text-gold md:text-xs">Bookings &amp; Collaborations</p>
-    <h2 class="reveal font-display text-4xl font-medium leading-tight md:text-6xl" style="--d:.1s">
+  <div class="border-b border-white/5 px-5 py-16 text-center sm:px-6 md:py-24">
+    <p class="reveal kicker mb-5 text-[10px] font-medium text-gold-text md:mb-6 md:text-xs">Bookings &amp; Collaborations</p>
+    <h2 class="reveal font-display text-3xl font-medium leading-tight sm:text-4xl md:text-6xl" style="--d:.1s">
       Let&rsquo;s pour something<br class="hidden md:block" />
       <span class="gold-text italic">memorable.</span>
     </h2>
-    <p class="reveal mx-auto mt-6 max-w-xl text-sm leading-relaxed text-white/45" style="--d:.2s">
+    <p class="reveal mx-auto mt-5 max-w-xl text-sm leading-relaxed text-white/75 md:mt-6" style="--d:.2s">
       Weddings, corporate nights, private parties and street pop-ups —
       tell us about your event and we&rsquo;ll build the bar around it.
     </p>
-    <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-4" style="--d:.3s">
-      <a href="#contact" class="btn-gold">
-        <i class="fa-solid fa-calendar-check text-base" aria-hidden="true"></i> Book the Mobile Bar
+    <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center md:mt-10" style="--d:.3s">
+      <a href="#contact" class="btn-gold w-full sm:w-auto">
+        <i class="fa-solid fa-calendar-check text-base" aria-hidden="true"></i> Book the ROAM Experience
       </a>
-      <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-ghost">
+      <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-ghost w-full sm:w-auto">
         <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Quick WhatsApp
       </a>
     </div>
   </div>
 
   <!-- Main footer grid -->
-  <div class="mx-auto max-w-7xl px-6 py-16 md:px-8">
-    <div class="grid gap-12 md:grid-cols-12">
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:px-8 md:py-16">
+    <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-12 md:gap-12">
       <!-- Brand -->
-      <div class="md:col-span-5">
+      <div class="sm:col-span-2 md:col-span-5">
         <a href="#hero" class="inline-flex" aria-label="ROAM SOCIAL — Home">
           <img src="/images/roam-logo.png" alt="ROAM SOCIAL logo" loading="lazy" decoding="async" class="h-12 w-auto md:h-14" />
         </a>
-        <p class="mt-6 max-w-xs text-sm leading-relaxed text-white/45">
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-white/80 md:mt-6">
           Crafted drinks. Social moments. Drinks made to move —
-          a luxury mobile bar that roams Bengaluru&rsquo;s best nights.
+          a luxury crafted bar that roams Bengaluru&rsquo;s best nights.
         </p>
-        <p class="mt-4 font-display text-base italic text-gold">&ldquo;Good drinks. Bolder stories.&rdquo;</p>
-        <p class="mt-5 text-sm text-white/60">By <span class="text-gold">@we.are.rod</span></p>
+        <p class="mt-4 font-display text-base italic text-gold-text">&ldquo;Good drinks. Bolder stories.&rdquo;</p>
+        <p class="mt-4 text-sm text-white/75 md:mt-5">By <span class="text-gold-text">@we.are.rod</span></p>
 
-        <div class="mt-7 flex items-center gap-3">
+        <div class="mt-6 flex items-center gap-3 md:mt-7">
           <a
             href="https://www.instagram.com/roamsocial.in"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="ROAM SOCIAL on Instagram"
-            class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/70 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold"
+            class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/80 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold-text"
           >
             <i class="fa-brands fa-instagram" aria-hidden="true"></i>
           </a>
@@ -66,14 +66,14 @@ const instagramUrl = "https://www.instagram.com/roamsocial.in?xtok=MWVudHZwZGZva
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Book on WhatsApp"
-            class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/70 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold"
+            class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/80 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold-text"
           >
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
           </a>
           <a
             href={emailHref}
             aria-label="Email support@roamsocial.in"
-            class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/70 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold"
+            class="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/80 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold-text"
           >
             <i class="fa-solid fa-envelope" aria-hidden="true"></i>
           </a>
@@ -82,60 +82,60 @@ const instagramUrl = "https://www.instagram.com/roamsocial.in?xtok=MWVudHZwZGZva
 
       <!-- Explore -->
       <div class="md:col-span-3">
-        <h3 class="kicker text-[10px] font-medium text-gold">Explore</h3>
-        <ul class="mt-6 space-y-3.5 text-sm text-white/55">
-          <li><a href="#menu" class="transition hover:text-gold">The Menu</a></li>
-          <li><a href="#gallery" class="transition hover:text-gold">Gallery</a></li>
-          <li><a href="#contact" class="transition hover:text-gold">Reserve Bar</a></li>
-          <li><a href="#instagram" class="transition hover:text-gold">Reels</a></li>
+        <h3 class="kicker text-[10px] font-medium text-gold-text">Explore</h3>
+        <ul class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-white/80 sm:mt-6 md:grid-cols-1 md:gap-y-3.5">
+          <li><a href="#menu" class="transition hover:text-gold-text">The Menu</a></li>
+          <li><a href="#gallery" class="transition hover:text-gold-text">Gallery</a></li>
+          <li><a href="#contact" class="transition hover:text-gold-text">Reserve</a></li>
+          <li><a href="#instagram" class="transition hover:text-gold-text">Reels</a></li>
           <li>
-            <a href="https://www.instagram.com/roamsocial.in" target="_blank" rel="noopener noreferrer" class="transition hover:text-gold">Instagram</a>
+            <a href="https://www.instagram.com/roamsocial.in" target="_blank" rel="noopener noreferrer" class="transition hover:text-gold-text">Instagram</a>
           </li>
-          <li><a href="#contact" class="transition hover:text-gold">Book the Bar</a></li>
-          <li><a href="/privacy" class="transition hover:text-gold">Privacy Policy</a></li>
-          <li><a href="/terms" class="transition hover:text-gold">Terms &amp; Conditions</a></li>
+          <li><a href="/privacy" class="transition hover:text-gold-text">Privacy Policy</a></li>
+          <li><a href="/terms" class="transition hover:text-gold-text">Terms &amp; Conditions</a></li>
+          <li><a href="#contact" class="transition hover:text-gold-text">Book the ROAM Experience</a></li>
         </ul>
       </div>
 
       <!-- Contact -->
-      <div class="md:col-span-4">
-        <h3 class="kicker text-[10px] font-medium text-gold">Contact</h3>
-        <ul class="mt-6 space-y-4 text-sm text-white/55">
+      <div class="sm:col-span-2 md:col-span-4">
+        <h3 class="kicker text-[10px] font-medium text-gold-text">Contact</h3>
+        <ul class="mt-5 space-y-4 text-sm text-white/85 sm:mt-6">
           <li>
-            <a href={emailHref} class="group flex items-center gap-3.5 transition hover:text-white" title="Opens your email app">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/40 text-xs text-gold">
+            <a href={emailHref} class="group flex min-w-0 items-center gap-3.5 transition hover:text-white" title="Opens your email app">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold/40 text-xs text-gold-text">
                 <i class="fa-solid fa-headset" aria-hidden="true"></i>
               </span>
-              <span>
-                <strong class="block text-xs font-medium text-white">Bookings &amp; Support:</strong>
-                support@roamsocial.in
+              <span class="min-w-0">
+                <strong class="block text-[13px] font-semibold text-white">Bookings &amp; Support:</strong>
+                <span class="break-all sm:break-normal">support@roamsocial.in</span>
               </span>
             </a>
           </li>
           <li>
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3.5 transition hover:text-white" title="Opens WhatsApp">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 text-xs text-gold/80">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="group flex min-w-0 items-center gap-3.5 transition hover:text-white" title="Opens WhatsApp">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 text-xs text-gold-text">
                 <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
               </span>
-              <span>
-                <strong class="block text-xs font-medium text-white">Book on WhatsApp:</strong>
+              <span class="min-w-0">
+                <strong class="block text-[13px] font-semibold text-white">Book on WhatsApp:</strong>
                 +91 82177 33823
               </span>
             </a>
           </li>
           <li>
-            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3.5 transition hover:text-white" title="Opens Instagram">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 text-xs text-gold/80">
+            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="group flex min-w-0 items-center gap-3.5 transition hover:text-white" title="Opens Instagram">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 text-xs text-gold-text">
                 <i class="fa-brands fa-instagram" aria-hidden="true"></i>
               </span>
-              <span>
-                <strong class="block text-xs font-medium text-white">Instagram:</strong>
+              <span class="min-w-0">
+                <strong class="block text-[13px] font-semibold text-white">Instagram:</strong>
                 @roamsocial.in
               </span>
             </a>
           </li>
           <li class="flex items-center gap-3.5">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 text-xs text-gold/80">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 text-xs text-gold-text">
               <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
             </span>
             Bengaluru, Karnataka, India
@@ -145,18 +145,18 @@ const instagramUrl = "https://www.instagram.com/roamsocial.in?xtok=MWVudHZwZGZva
     </div>
   </div>
 
-  <!-- Bottom bar -->
+  <!-- Bottom bar — compact, with enough clearance for the floating WhatsApp CTA -->
   <div class="border-t border-white/5">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-6 text-[11px] tracking-[.14em] text-white/35 md:flex-row md:px-8">
-      <p>&copy; <span id="year">2025</span> ROAM SOCIAL — All rights reserved.</p>
-      <p class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 uppercase">
+    <div class="mx-auto flex max-w-7xl flex-col items-center gap-2.5 px-5 pb-[calc(3.5rem+env(safe-area-inset-bottom))] pt-6 text-center text-[11px] tracking-[.1em] text-white/80 sm:px-6 md:flex-row md:justify-between md:gap-4 md:px-8 md:py-6 md:text-left md:text-[11px] md:tracking-[.14em]">
+      <p class="text-white/75">&copy; <span id="year">2025</span> ROAM SOCIAL — All rights reserved.</p>
+      <p class="flex flex-col items-center gap-1.5 text-center leading-relaxed uppercase md:flex-row md:flex-wrap md:justify-end md:gap-x-2">
         <span>Crafted in Bengaluru</span>
-        <span class="text-gold/60">•</span>
-        <a href="/privacy" class="transition hover:text-gold">Privacy Policy</a>
-        <span class="text-gold/60">•</span>
-        <a href="/terms" class="transition hover:text-gold">Terms &amp; Conditions</a>
-        <span class="text-gold/60">•</span>
-        <span class="text-gold/80">By @we.are.rod</span>
+        <span class="hidden text-gold-text md:inline" aria-hidden="true">•</span>
+        <a href="/privacy" class="text-white/90 underline-offset-4 transition hover:text-gold-text hover:underline">Privacy Policy</a>
+        <span class="hidden text-gold-text md:inline" aria-hidden="true">•</span>
+        <a href="/terms" class="text-white/90 underline-offset-4 transition hover:text-gold-text hover:underline">Terms &amp; Conditions</a>
+        <span class="hidden text-gold-text md:inline" aria-hidden="true">•</span>
+        <span class="text-gold-text">By @we.are.rod</span>
       </p>
     </div>
   </div>

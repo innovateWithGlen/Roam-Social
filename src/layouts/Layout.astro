@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = "ROAM SOCIAL | Luxury Mobile Bar in Bengaluru — Jeep Bar, Cocktails & Social Bites",
-  description = "ROAM SOCIAL is a luxury mobile bar in Bengaluru — a vintage Jeep bar pouring crafted cocktails & social bites at weddings, pop-ups and private events. Book the mobile bar.",
+  title = "ROAM SOCIAL | Luxury Crafted Drinks in Bengaluru — Roaming Beverage, Cocktails & Social Bites",
+  description = "ROAM SOCIAL is a luxury crafted bar in Bengaluru — a vintage Jeep turned into a Roaming Beverage pouring crafted cocktails & social bites at weddings, pop-ups and private events. Book the ROAM Experience.",
   showSplash = true,
 } = Astro.props;
 
@@ -30,7 +30,7 @@ const canonical = new URL(Astro.url.pathname, "https://roamsocial.in").toString(
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Roam" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#0D0D0D" />
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website" />
@@ -41,12 +41,12 @@ const canonical = new URL(Astro.url.pathname, "https://roamsocial.in").toString(
     <meta property="og:image" content="https://roamsocial.in/images/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ROAM SOCIAL luxury mobile bar — branded Jeep bar set up at golden hour in Bengaluru" />
+    <meta property="og:image:alt" content="ROAM SOCIAL luxury crafted bar — branded Roaming Beverage set up at golden hour in Bengaluru" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://roamsocial.in/images/og-image.jpg" />
-    <meta name="twitter:image:alt" content="ROAM SOCIAL luxury mobile bar — branded Jeep bar set up at golden hour in Bengaluru" />
+    <meta name="twitter:image:alt" content="ROAM SOCIAL luxury crafted bar — branded Roaming Beverage set up at golden hour in Bengaluru" />
 
     <!-- Security (defense-in-depth; real HTTP headers live in public/_headers on Pages) -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -59,7 +59,7 @@ const canonical = new URL(Astro.url.pathname, "https://roamsocial.in").toString(
         "@context": "https://schema.org",
         "@type": "FoodEstablishment",
         "name": "ROAM SOCIAL",
-        "description": "Luxury mobile bar in Bengaluru — vintage Jeep bar serving crafted cocktails and social bites at pop-ups, weddings and private events.",
+        "description": "Luxury crafted bar in Bengaluru — vintage Jeep turned into a Roaming Beverage serving crafted cocktails and social bites at pop-ups, weddings and private events.",
         "email": "support@roamsocial.in",
         "telephone": "+91-82177-33823",
         "url": "https://roamsocial.in",
@@ -122,6 +122,12 @@ const canonical = new URL(Astro.url.pathname, "https://roamsocial.in").toString(
       </div>
     )}
     <div class="grain" aria-hidden="true"></div>
+    <!-- Ambient background: soft grid (on body) + floating blobs -->
+    <div class="bg-ambient" aria-hidden="true">
+      <div class="bg-blob" aria-hidden="true"></div>
+      <div class="bg-blob" aria-hidden="true"></div>
+      <div class="bg-blob" aria-hidden="true"></div>
+    </div>
     <slot />
 
     <script is:inline>

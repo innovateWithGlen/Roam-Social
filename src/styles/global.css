@@ -1,11 +1,20 @@
 @import "tailwindcss";
 
-@theme {
-  --color-ink: #0a0a0a;
-  --color-coal: #101013;
-  --color-smoke: #17181c;
-  --color-gold: #c8a35f;
-  --color-champagne: #ead9b0;
+/*
+ * `static` keeps every token below available as a CSS variable at runtime.
+ * Without it Tailwind v4 tree-shakes unused tokens (so `var(--color-smoke)`
+ * and friends resolve to nothing); utilities still work either way.
+ */
+@theme static {
+  --color-ink: #0D0D0D;
+  --color-coal: #141414;
+  --color-smoke: #1A1A1A;
+  --color-gold: #6B7A5A;
+  --color-gold-text: #9FB08E;
+  --color-champagne: #F2EFEA;
+  --color-olive-hover: #5A684B;
+  --color-muted: #9C9A95;
+  --color-border: #262626;
   --font-display: "Playfair Display", Georgia, serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
@@ -17,7 +26,11 @@ html {
 }
 
 body {
-  background: #0a0a0a;
+  background-color: #0D0D0D;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
   overflow-x: hidden;
 }
 
@@ -33,22 +46,22 @@ p {
 }
 
 ::selection {
-  background: #c8a35f;
-  color: #0a0a0a;
+  background: #6B7A5A;
+  color: #0D0D0D;
 }
 
 ::-webkit-scrollbar {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #0D0D0D;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2b2b30;
+  background: #262626;
   border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(200, 163, 95, 0.55);
+  background: rgba(107, 122, 90, 0.55);
 }
 
 .kicker {
@@ -57,7 +70,7 @@ p {
 }
 
 .gold-text {
-  background: linear-gradient(115deg, #f2e3bd 0%, #d3b478 40%, #a3803e 80%);
+  background: linear-gradient(115deg, #F2EFEA 0%, #9FB08E 42%, #6B7A5A 88%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -68,8 +81,8 @@ p {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  background: linear-gradient(135deg, #ecd9ab 0%, #c8a35f 48%, #a3803e 100%);
-  color: #0a0a0a;
+  background: linear-gradient(135deg, #F2EFEA 0%, #9FB08E 52%, #6B7A5A 100%);
+  color: #0D0D0D;
   padding: 1rem 2.1rem;
   font-size: 0.78rem;
   font-weight: 600;
@@ -80,7 +93,7 @@ p {
 }
 .btn-gold:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 44px rgba(200, 163, 95, 0.28);
+  box-shadow: 0 16px 44px rgba(107, 122, 90, 0.28);
   filter: brightness(1.06);
 }
 
@@ -89,8 +102,8 @@ p {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #f5f5f4;
+  border: 1px solid rgba(242, 239, 234, 0.32);
+  color: #F2EFEA;
   padding: 1rem 2.1rem;
   font-size: 0.78rem;
   font-weight: 500;
@@ -100,16 +113,16 @@ p {
   transition: border-color 0.4s ease, color 0.4s ease, background 0.4s ease, transform 0.4s ease;
 }
 .btn-ghost:hover {
-  border-color: rgba(200, 163, 95, 0.7);
-  color: #ead9b0;
-  background: rgba(200, 163, 95, 0.06);
+  border-color: rgba(107, 122, 90, 0.7);
+  color: #F2EFEA;
+  background: rgba(107, 122, 90, 0.06);
   transform: translateY(-2px);
 }
 
 .nav-link {
   font-size: 0.82rem;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(242, 239, 234, 0.82);
   transition: color 0.3s ease;
   position: relative;
 }
@@ -120,11 +133,11 @@ p {
   bottom: -6px;
   height: 1px;
   width: 0;
-  background: #c8a35f;
+  background: #6B7A5A;
   transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .nav-link:hover {
-  color: #ead9b0;
+  color: #F2EFEA;
 }
 .nav-link:hover::after {
   width: 100%;
@@ -134,8 +147,8 @@ p {
   transition: background 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
 }
 #siteNav.scrolled .nav-shell {
-  background: rgba(7, 7, 8, 0.82);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(13, 13, 13, 0.82);
+  border-color: rgba(242, 239, 234, 0.14);
   box-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
 }
 
@@ -225,24 +238,11 @@ p {
   transform: scale(1.06);
 }
 
-:root {
-  --c-lime: #c7dc6b;
-  --c-sunset: #ec944f;
-  --c-cream: #f2e8d5;
-  --c-berry: #ee7ab8;
-}
-
 .camp-head {
   font-family: "Playfair Display", Georgia, serif;
   text-transform: uppercase;
   line-height: 0.96;
   letter-spacing: 0.005em;
-}
-.camp-rule {
-  width: 44px;
-  height: 1px;
-  background: linear-gradient(90deg, currentColor, transparent);
-  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .camp-card img {
   transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
@@ -250,18 +250,7 @@ p {
 .camp-card:hover img {
   transform: scale(1.07);
 }
-.camp-card:hover .camp-rule {
-  width: 72px;
-}
 
-.drink-img {
-  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
-  filter: saturate(0.92) contrast(1.04);
-}
-.drink-card:hover .drink-img {
-  transform: scale(1.08);
-  filter: saturate(1.08) contrast(1.06);
-}
 .drink-num {
   font-family: "Playfair Display", Georgia, serif;
   font-style: italic;
@@ -273,12 +262,12 @@ p {
 }
 .reel-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(200, 163, 95, 0.5);
+  border-color: rgba(107, 122, 90, 0.5);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
 }
 .reel-card.is-playing {
-  border-color: rgba(200, 163, 95, 0.85);
-  box-shadow: 0 0 35px rgba(200, 163, 95, 0.25), 0 20px 50px rgba(0, 0, 0, 0.85);
+  border-color: rgba(107, 122, 90, 0.85);
+  box-shadow: 0 0 35px rgba(107, 122, 90, 0.25), 0 20px 50px rgba(0, 0, 0, 0.85);
 }
 .reel-card.is-playing .reel-poster-layer {
   opacity: 0;
@@ -306,21 +295,22 @@ p {
 .wa-bubble {
   position: fixed;
   right: 20px;
-  bottom: 28px;
+  bottom: 38px;
   z-index: 80;
   display: grid;
   place-items: center;
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  background: linear-gradient(135deg, #6B7A5A 0%, #5A684B 100%);
   color: #fff;
-  box-shadow: 0 12px 34px rgba(18, 140, 126, 0.45), 0 4px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 34px rgba(107, 122, 90, 0.45), 0 4px 12px rgba(0, 0, 0, 0.4);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, opacity 0.3s ease;
+  animation: waPulse 2.8s ease-out infinite;
 }
 .wa-bubble:hover {
   transform: translateY(-3px) scale(1.06);
-  box-shadow: 0 16px 42px rgba(18, 140, 126, 0.55), 0 6px 16px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 16px 42px rgba(107, 122, 90, 0.55), 0 6px 16px rgba(0, 0, 0, 0.45);
 }
 .wa-bubble:active {
   transform: translateY(-1px) scale(0.96);
@@ -330,55 +320,23 @@ p {
   line-height: 1;
 }
 @keyframes waPulse {
-  0% { box-shadow: 0 12px 34px rgba(18, 140, 126, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.5); }
-  70% { box-shadow: 0 12px 34px rgba(18, 140, 126, 0.45), 0 0 0 14px rgba(37, 211, 102, 0); }
-  100% { box-shadow: 0 12px 34px rgba(18, 140, 126, 0.45), 0 0 0 0 rgba(37, 211, 102, 0); }
-}
-.wa-bubble {
-  animation: waPulse 2.8s ease-out infinite;
+  0% { box-shadow: 0 12px 34px rgba(107, 122, 90, 0.45), 0 0 0 0 rgba(107, 122, 90, 0.5); }
+  70% { box-shadow: 0 12px 34px rgba(107, 122, 90, 0.45), 0 0 0 14px rgba(107, 122, 90, 0); }
+  100% { box-shadow: 0 12px 34px rgba(107, 122, 90, 0.45), 0 0 0 0 rgba(107, 122, 90, 0); }
 }
 .wa-bubble.is-hidden {
   opacity: 0;
   pointer-events: none;
   transform: translateY(20px);
 }
-
-/* Menu filter pills */
-.filter-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0.6rem 1.15rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  cursor: pointer;
-}
-.filter-pill:hover {
-  border-color: rgba(200, 163, 95, 0.5);
-  color: #ead9b0;
-}
-.filter-pill.is-active {
-  background: linear-gradient(135deg, #ecd9ab 0%, #c8a35f 48%, #a3803e 100%);
-  border-color: transparent;
-  color: #0a0a0a;
-  font-weight: 600;
-}
-.menu-card.is-hidden {
-  display: none;
+/* The unlayered display rule above would otherwise beat Tailwind's `md:hidden`. */
+@media (min-width: 768px) {
+  .wa-bubble {
+    display: none;
+  }
 }
 
-/* Mobile "show first N, reveal the rest" toggle */
-.menu-over {
-  display: none !important;
-}
+/* Menu "view full menu" expander */
 .view-more {
   display: inline-flex;
   align-items: center;
@@ -387,9 +345,9 @@ p {
   min-height: 46px;
   padding: 0.8rem 1.7rem;
   border-radius: 9999px;
-  border: 1px solid rgba(200, 163, 95, 0.45);
-  background: rgba(200, 163, 95, 0.07);
-  color: #ead9b0;
+  border: 1px solid rgba(107, 122, 90, 0.45);
+  background: rgba(107, 122, 90, 0.07);
+  color: #F2EFEA;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -398,20 +356,11 @@ p {
   transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
 }
 .view-more:hover {
-  background: rgba(200, 163, 95, 0.15);
-  border-color: rgba(200, 163, 95, 0.7);
+  background: rgba(107, 122, 90, 0.15);
+  border-color: rgba(107, 122, 90, 0.7);
 }
 .view-more:active {
   transform: scale(0.97);
-}
-
-/* Mobile reels rail: horizontal snap scroll, no visible scrollbar */
-.reels-rail {
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.reels-rail::-webkit-scrollbar {
-  display: none;
 }
 
 /* Infinite right-to-left reel marquee */
@@ -439,26 +388,6 @@ p {
   will-change: scroll-position;
 }
 
-/* Pairing badge */
-.pairing-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.9rem;
-  padding: 0.4rem 0.8rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(200, 163, 95, 0.35);
-  background: rgba(200, 163, 95, 0.08);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #ead9b0;
-}
-.pairing-badge i {
-  font-size: 9px;
-  color: #c8a35f;
-}
-
 /* =========================================================
    ROAM intro splash — 3s cinematic staged intro.
    Stacked, centred composition on black matching the brand
@@ -473,7 +402,7 @@ p {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #000;
+  background: #0D0D0D;
   opacity: 1;
   visibility: visible;
   transition:
@@ -526,7 +455,7 @@ p {
 /* --- Mark stroke draw: 200ms → ~1650ms --- */
 .roam-mark__stroke {
   fill: none;
-  stroke: #fdfdfc;
+  stroke: #F2EFEA;
   stroke-width: 11;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -543,7 +472,7 @@ p {
 }
 
 .roam-mark__dot {
-  fill: #85a06f;
+  fill: #6B7A5A;
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
@@ -593,19 +522,11 @@ p {
     box-shadow: none;
   }
   .tile:hover img,
-  .camp-card:hover img,
-  .drink-card:hover .drink-img {
+  .camp-card:hover img {
     transform: none;
-  }
-  .camp-card:hover .camp-rule {
-    width: 44px;
   }
   .nav-link:hover::after {
     width: 0;
-  }
-  .filter-pill:hover {
-    border-color: rgba(255, 255, 255, 0.14);
-    color: rgba(255, 255, 255, 0.6);
   }
   .hero-kenburns {
     animation: none;
@@ -641,4 +562,58 @@ p {
     transform: none;
     stroke-dashoffset: 0;
   }
+}
+
+/* =========================================================
+   Ambient background layer — subtle grid + floating blobs
+   so the black canvas feels considered instead of empty.
+   The layer sits behind all page content.
+   ========================================================= */
+.bg-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.14;
+  animation: floatAmbient 14s ease-in-out infinite;
+}
+
+.bg-blob:nth-child(1) {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle at center, rgba(107, 122, 90, 0.16), transparent 70%);
+  top: -12%;
+  left: -12%;
+  animation-duration: 14s;
+  animation-delay: 0s;
+}
+.bg-blob:nth-child(2) {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle at center, rgba(242, 239, 234, 0.10), transparent 70%);
+  bottom: -14%;
+  right: -10%;
+  animation-duration: 18s;
+  animation-delay: -5s;
+}
+.bg-blob:nth-child(3) {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle at center, rgba(90, 104, 75, 0.13), transparent 70%);
+  top: 35%;
+  left: 58%;
+  animation-duration: 22s;
+  animation-delay: -10s;
+}
+
+@keyframes floatAmbient {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(28px, -42px) scale(1.06); }
+  66% { transform: translate(-24px, 34px) scale(0.94); }
 }

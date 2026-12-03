@@ -60,8 +60,8 @@ const gallery = [
     aria-hidden="true"
     class="pointer-events-none absolute inset-0 opacity-60"
     style="background:
-      radial-gradient(38rem 24rem at 12% 18%, rgba(200,163,95,.14) 0%, transparent 65%),
-      radial-gradient(40rem 26rem at 88% 82%, rgba(200,163,95,.10) 0%, transparent 65%);"
+      radial-gradient(38rem 24rem at 12% 18%, rgba(107,122,90,.14) 0%, transparent 65%),
+      radial-gradient(40rem 26rem at 88% 82%, rgba(107,122,90,.10) 0%, transparent 65%);"
   >
   </div>
 
@@ -88,7 +88,7 @@ const gallery = [
           </div>
           <figcaption class="absolute bottom-0 left-0 flex w-full items-end justify-between p-5">
             <span class="text-[10px] uppercase tracking-[.3em] text-champagne">The Mobile Bar</span>
-            <span class="rounded-full border border-gold/40 bg-black/50 px-3 py-1 text-[9px] uppercase tracking-[.24em] text-gold backdrop-blur-sm">
+            <span class="rounded-full border border-gold/40 bg-black/50 px-3 py-1 text-[10px] uppercase tracking-[.24em] text-gold-text backdrop-blur-sm">
               Featured
             </span>
           </figcaption>
@@ -117,7 +117,7 @@ const gallery = [
                 >
                 </div>
                 <figcaption class="absolute bottom-0 left-0 w-full p-3">
-                  <span class="block text-[9px] uppercase tracking-[.24em] text-gold">
+                  <span class="block text-[10px] uppercase tracking-[.24em] text-gold-text">
                     {item.label}
                   </span>
                 </figcaption>
@@ -129,7 +129,7 @@ const gallery = [
 
       <!-- ============ COPY HALF ============ -->
       <div class="order-1 md:order-2">
-        <p class="reveal kicker mb-5 text-[10px] font-medium text-gold md:text-xs">04 — The Setup</p>
+        <p class="reveal kicker mb-5 text-[10px] font-medium text-gold-text md:text-xs">04 — The Setup</p>
 
         <h2
           id="concept-two-title"
@@ -141,7 +141,7 @@ const gallery = [
 
         <div class="reveal mt-6 h-px w-24 bg-gradient-to-r from-gold to-transparent" aria-hidden="true" style="--d:.15s"></div>
 
-        <p class="reveal mt-7 text-sm leading-relaxed text-white/60 md:text-base" style="--d:.2s">
+        <p class="reveal mt-7 text-sm leading-relaxed text-white/75 md:text-base" style="--d:.2s">
           We take rugged, head-turning vehicles and rebuild them into high-end
           mobile bar units. A vintage white Mahindra Jeep carrying the
           ROAM SOCIAL name. A sleek, dark-themed bar under a black canopy strung
@@ -149,7 +149,7 @@ const gallery = [
           wherever the party happens.
         </p>
 
-        <p class="reveal mt-4 text-sm leading-relaxed text-white/50 md:text-base" style="--d:.26s">
+        <p class="reveal mt-4 text-sm leading-relaxed text-white/75 md:text-base" style="--d:.26s">
           Every setup arrives fully self-contained: bar counters, glassware,
           garnishes, ice wells and a bartender team that shakes to order on the
           spot. Private courtyards, rooftop terraces, weddings, corporate
@@ -161,15 +161,15 @@ const gallery = [
         <!-- Spec strip -->
         <dl class="reveal mt-9 grid grid-cols-2 gap-5 border-t border-white/10 pt-7 lg:grid-cols-3" style="--d:.32s">
           <div>
-            <dt class="text-[9px] uppercase tracking-[.28em] text-gold/80">Signature</dt>
+            <dt class="text-[10px] uppercase tracking-[.28em] text-gold-text">Signature</dt>
             <dd class="mt-1.5 font-display text-lg text-white">Vintage Jeep</dd>
           </div>
           <div>
-            <dt class="text-[9px] uppercase tracking-[.28em] text-gold/80">Service</dt>
+            <dt class="text-[10px] uppercase tracking-[.28em] text-gold-text">Service</dt>
             <dd class="mt-1.5 font-display text-lg text-white">Pop-ups &amp; Events</dd>
           </div>
           <div>
-            <dt class="text-[9px] uppercase tracking-[.28em] text-gold/80">Base</dt>
+            <dt class="text-[10px] uppercase tracking-[.28em] text-gold-text">Base</dt>
             <dd class="mt-1.5 font-display text-lg text-white">Bengaluru</dd>
           </div>
         </dl>
@@ -177,7 +177,7 @@ const gallery = [
         <!-- CTAs: Primary -> contact form, Secondary -> WhatsApp -->
         <div class="reveal mt-10 flex flex-wrap items-center gap-4" style="--d:.38s">
           <a href={contactAnchor} class="btn-gold">
-            Book the Mobile Bar
+            Book the ROAM Experience
             <i class="fa-solid fa-arrow-down-long text-[11px]" aria-hidden="true"></i>
           </a>
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-ghost">

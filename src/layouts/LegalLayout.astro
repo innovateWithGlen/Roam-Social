@@ -20,7 +20,7 @@ const backHref = "/#contact";
     <div class="mx-auto max-w-3xl">
       <a
         href={backHref}
-        class="group mb-12 inline-flex items-center gap-2 text-[11px] uppercase tracking-[.24em] text-white/50 transition hover:text-gold"
+        class="group mb-12 inline-flex items-center gap-2 text-[11px] uppercase tracking-[.24em] text-white/75 transition hover:text-gold-text"
       >
         <i class="fa-solid fa-arrow-left-long transition-transform group-hover:-translate-x-1" aria-hidden="true"></i>
         Back to ROAM SOCIAL
@@ -34,10 +34,10 @@ const backHref = "/#contact";
         <a href="/#hero" aria-label="ROAM SOCIAL — Home" class="inline-flex">
           <img src="/images/roam-logo.png" alt="ROAM SOCIAL logo" loading="lazy" decoding="async" class="h-10 w-auto sm:h-11" />
         </a>
-        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/45">
-          <a href="/privacy" class="transition hover:text-gold">Privacy Policy</a>
-          <a href="/terms" class="transition hover:text-gold">Terms &amp; Conditions</a>
-          <a href="mailto:support@roamsocial.in" class="transition hover:text-gold">support@roamsocial.in</a>
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/80">
+          <a href="/privacy" class="transition hover:text-gold-text">Privacy Policy</a>
+          <a href="/terms" class="transition hover:text-gold-text">Terms &amp; Conditions</a>
+          <a href="mailto:support@roamsocial.in" class="transition hover:text-gold-text">support@roamsocial.in</a>
         </div>
       </div>
     </div>
@@ -54,12 +54,12 @@ const backHref = "/#contact";
   .legal-body :global(h2) {
     font-family: "Playfair Display", Georgia, serif;
     font-size: 1.35rem;
-    color: #ead9b0;
+    color: #F2EFEA;
     margin-top: 2.75rem;
     margin-bottom: 0.85rem;
   }
   .legal-body :global(p) {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(242, 239, 234, 0.6);
     line-height: 1.8;
     font-size: 0.95rem;
   }
@@ -69,7 +69,7 @@ const backHref = "/#contact";
     gap: 0.5rem;
   }
   .legal-body :global(li) {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(242, 239, 234, 0.6);
     line-height: 1.7;
     font-size: 0.95rem;
     display: flex;
@@ -77,10 +77,10 @@ const backHref = "/#contact";
   }
   .legal-body :global(li)::before {
     content: "\2022";
-    color: #c8a35f;
+    color: #9FB08E;
   }
   .legal-body :global(a) {
-    color: #ead9b0;
+    color: #F2EFEA;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -93,6 +93,6 @@ const backHref = "/#contact";
     font-size: 0.8rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(242, 239, 234, 0.6);
   }
 </style>
